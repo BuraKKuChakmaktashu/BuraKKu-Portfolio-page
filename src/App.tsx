@@ -4,7 +4,7 @@ import portrait from "./assets/me.jpg";
 import Companion from "./components/Companion";
 import Scene from "./components/Scene";
 import { contact, languages, profile } from "./data/profile";
-import { companion, projects } from "./data/projects";
+import { companion, projects, type Shot } from "./data/projects";
 import { skills } from "./data/skills";
 import { currentJob, internships } from "./data/work";
 
@@ -17,6 +17,17 @@ function Tags({ items }: { items: string[] }) {
         <li key={item}>{item}</li>
       ))}
     </ul>
+  );
+}
+
+function Screenshot({ shot }: { shot: Shot }) {
+  return (
+    <figure>
+      <a href={shot.src} aria-label={`Open screenshot: ${shot.caption}`}>
+        <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" />
+      </a>
+      <figcaption>{shot.caption}</figcaption>
+    </figure>
   );
 }
 
@@ -54,7 +65,7 @@ export default function App() {
         </section>
 
         <section id="about" className="band about">
-          <img src={portrait} width="285" height="248" alt="Burak by the sea at sunset, wearing glasses and a dark T-shirt" />
+          <img src={portrait} width="720" height="900" alt="Burak in glasses and a black T-shirt, arms crossed, in front of a brick wall with graffiti" />
           <div>
             <h2>About me</h2>
             {profile.about.map((p) => (
@@ -114,7 +125,10 @@ export default function App() {
         <section id="projects" className="band">
           <h2>Projects</h2>
           <article className="feature">
-            <Companion paused={paused} />
+            <div className="feature-media">
+              <Companion paused={paused} />
+              <Screenshot shot={companion.shot} />
+            </div>
             <div>
               <h3>{companion.name}</h3>
               <p>{companion.summary}</p>
@@ -131,19 +145,32 @@ export default function App() {
             </div>
           </article>
           <div className="projects">
-            {projects.map((p) => (
-              <article key={p.name}>
-                <h3>{p.name}</h3>
-                <p className="dim">{p.kind}</p>
-                <p>{p.summary}</p>
-                {p.stack.length > 0 && <Tags items={p.stack} />}
-                {p.link && (
-                  <a className="code-link" href={p.link}>
-                    <FaGithub aria-hidden /> Code on GitHub
-                  </a>
-                )}
-              </article>
-            ))}
+            {projects.map((p) => {
+              const List = p.steps ? "ol" : "ul";
+              return (
+                <article key={p.name} className={p.shot ? "with-shot" : undefined}>
+                  {p.shot && <Screenshot shot={p.shot} />}
+                  <div>
+                    <h3>{p.name}</h3>
+                    <p className="dim">{p.kind}</p>
+                    <p>{p.summary}</p>
+                    {p.details.length > 0 && (
+                      <List className="details">
+                        {p.details.map((d) => (
+                          <li key={d}>{d}</li>
+                        ))}
+                      </List>
+                    )}
+                    <Tags items={p.stack} />
+                    {p.link && (
+                      <a className="code-link" href={p.link}>
+                        <FaGithub aria-hidden /> Code on GitHub
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 

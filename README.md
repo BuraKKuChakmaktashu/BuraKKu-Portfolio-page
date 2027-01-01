@@ -36,6 +36,8 @@ Bunun için repoda bir kez **Settings → Pages → Source: GitHub Actions** se�
 
 `src/assets/companion.png`, AI karakter projesinin kendi çizim koduyla (`draw_chibi`) üretildi.
 
+`shot-*.jpg` dosyaları projelerin gerçekten çalıştırılmış hâlinin ekran görüntüleridir. Yenisini eklemek için resmi `src/assets/` klasörüne koyup `projects.ts` içindeki ilgili projeye `shot` alanını ekle.
+
 ## Yazı tipleri
 
 Dela Gothic One, Chakra Petch ve DotGothic16 (hepsi SIL Open Font License).

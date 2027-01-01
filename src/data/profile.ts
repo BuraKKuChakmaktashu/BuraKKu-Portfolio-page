@@ -8,7 +8,7 @@ export const profile = {
     "Outside work I build my own tools. The latest is an anime companion that lives on my desktop and runs entirely on local AI models.",
   ],
   facts: [
-    ["University", "Istanbul Commerce University, Computer Engineering in English, 2019–2023"],
+    ["University", "Istanbul Commerce University, Computer Engineering in English, 2019\u2060–\u20602023"],
     ["High school", "Şişli Anatolian High School, 2015–2019"],
     ["Military service", "Completed, March 2025"],
   ],

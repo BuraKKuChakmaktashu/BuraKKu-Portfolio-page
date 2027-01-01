@@ -50,6 +50,6 @@ export const internships = [
     role: "Software intern",
     period: "July to August 2022",
     summary:
-      "Learned VoltDB, Kafka and Log4j, then built an OCS project with the other interns. I was the analyst on the team.",
+      "Learned VoltDB, Kafka and Log4j, then built EyeCell, an online charging project, with the other interns. I was a designer and analyst on the team.",
   },
 ];
