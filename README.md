@@ -15,6 +15,13 @@ npm run dev
 
 Site http://localhost:5173 adresinde açılır. Yayın sürümü için `npm run build`; çıktı `dist/` klasörüne yazılır.
 
+## Yayın
+
+`main` dalına gönderilen her değişiklik GitHub Actions ile otomatik yayınlanır:
+https://burakkuchakmaktashu.github.io/BuraKKu-Portfolio-page/
+
+Bunun için repoda bir kez **Settings → Pages → Source: GitHub Actions** seçilmelidir.
+
 ## Neyi nerede değiştiririm?
 
 | Dosya | İçerik |
